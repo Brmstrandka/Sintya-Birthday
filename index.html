@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, Sintya Arditya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── LOADING ─────────────────────────────────────────── -->
+  <div id="loading-screen">
+    <div class="loader-inner">
+      <div class="loader-monogram">S</div>
+      <div class="loader-line-anim"></div>
+      <p class="loader-label">preparing something beautiful</p>
+    </div>
+  </div>
+
+  <!-- ── GLOBAL PARTICLE CANVAS ──────────────────────────── -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ════════════════════════════════════════════════════════
+       PAGE 1 — LOGIN
+  ═══════════════════════════════════════════════════════════ -->
+  <div id="page-login" class="page active">
+    <div class="center-wrap">
+      <div class="glass-card">
+        <span class="corner-ornament tl"></span>
+        <span class="corner-ornament br"></span>
+
+        <p class="eyebrow">— a private invitation —</p>
+        <h1 class="display-heading">Who are<br /><em>you?</em></h1>
+        <p class="field-hint">Enter your name to continue</p>
+
+        <div class="field-wrap">
+          <input id="name-input" type="text" autocomplete="off" spellcheck="false" placeholder="Your name" />
+          <span class="field-underline"></span>
+        </div>
+
+        <p id="login-error" class="error-label" role="alert"></p>
+
+        <button id="login-btn" class="cta-btn">
+          <span class="cta-text">Continue</span>
+          <span class="cta-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       PAGE 2 — BIRTH DATE
+  ═══════════════════════════════════════════════════════════ -->
+  <div id="page-date" class="page">
+    <div class="center-wrap">
+      <div class="glass-card">
+        <span class="corner-ornament tl"></span>
+        <span class="corner-ornament br"></span>
+
+        <p class="eyebrow">— one last secret —</p>
+        <h2 class="display-heading">When were<br /><em>you born?</em></h2>
+        <p class="field-hint">e.g.&nbsp;&nbsp;15 April 2007</p>
+
+        <div class="field-wrap">
+          <input id="date-input" type="text" autocomplete="off" spellcheck="false" placeholder="DD Month YYYY" />
+          <span class="field-underline"></span>
+        </div>
+
+        <p id="date-error" class="error-label" role="alert"></p>
+
+        <button id="date-btn" class="cta-btn">
+          <span class="cta-text">Reveal</span>
+          <span class="cta-arrow">→</span>
+        </button>
+
+        <!-- Birthday success overlay -->
+        <div id="bday-reveal" class="reveal-overlay hidden">
+          <div class="reveal-inner">
+            <span class="reveal-rule"></span>
+            <p class="eyebrow">today is your day</p>
+            <h2 class="reveal-heading" id="bday-heading"></h2>
+            <p class="reveal-sub">May every wish you hold close come true.</p>
+            <button id="goto-main" class="cta-btn cta-btn--ghost">
+              <span class="cta-text">Open your gift</span>
+              <span class="cta-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       PAGE 3 — MAIN STORY
+  ═══════════════════════════════════════════════════════════ -->
+  <div id="page-main" class="page">
+
+    <!-- HERO -->
+    <section class="s-hero" id="hero">
+      <div class="hero-atmosphere"></div>
+      <div class="hero-content">
+        <p class="eyebrow reveal" style="--rd:0s">— with love —</p>
+        <h1 class="hero-title reveal" id="hero-name-display" style="--rd:.12s">Happy Birthday</h1>
+        <p class="hero-line reveal" style="--rd:.24s"><span class="hero-rule-l"></span><span class="hero-rule-r"></span></p>
+        <p class="hero-subtitle reveal" id="typing-target" style="--rd:.36s">&nbsp;</p>
+        <a href="#letter" class="scroll-cue reveal" style="--rd:.52s">
+          <span class="scroll-line"></span>
+          <span class="scroll-label">scroll</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         LETTER SECTION — Indonesian card above, English below
+    ═══════════════════════════════════════════════════════ -->
+    <section class="s-letter" id="letter">
+      <div class="container">
+
+        <!-- ── CARD 1 — Bahasa Indonesia (NEW) ───────────────── -->
+<div class="letter-glass letter-id reveal">
+  <p class="letter-salutation">Untuk Bebeh tersayang,</p>
+
+  <p class="letter-body">
+    Selamat ulang tahun, sayang. Hari ini dunia sedang merayakan hari lahirnya
+    seseorang yang luar biasa dan aku ikut merayakan karena tanpa kamu,
+    hidupku mungkin akan jauh lebih tenang, tapi pasti jauh lebih sepi.
+    Terima kasih ya, karena selalu ada, selalu menemani, selalu sabar menghadapi
+    aku yang kadang banyak salah, banyak tingkah, dan kadang nyebelin.
+  </p>
+
+  <p class="letter-body">
+    Kamu itu lucu, manis, dan kadang bikin kesel juga paket lengkap. Terima kasih
+    sudah bertahan sejauh ini, karena jujur, menghadapi aku jelas bukan
+    hal yang mudah.
+  </p>
+
+  <p class="letter-body">
+    Semoga di umur yang baru ini semua hal baik datang menghampiri kamu, mulai dari
+    kebahagiaan, kesehatan, duit yang banyak, dan semua yang kamu impikan bisa pelan-pelan
+    terwujud. Kalau ada hari yang berat nanti, ingat ya kamu nggak sendirian,
+    karena aku ada disini, mengganggu khe sekaligus sayang sama khe.
+  </p>
+
+  <p class="letter-body">
+    Maaf kalau selama ini aku masih banyak kurangnya, masih sering bikin kamu
+    kesal, atau belum jadi yang terbaik.
+  </p>
+
+  <p class="letter-sign">— selalu untukmu, yang paling beruntung memilikimu</p>
+</div>
+        <!-- ── DIVIDER ─────────────────────────────────────────── -->
+        <div class="letter-divider reveal">
+          <span class="letter-divider-line"></span>
+          <span class="letter-divider-ornament">✦</span>
+          <span class="letter-divider-line"></span>
+        </div>
+
+       <!-- ── CARD 2 — English (Adjusted to Card 1) ───────────────────── -->
+<div class="letter-glass reveal">
+  <p class="letter-salutation">Dear Bebeh,</p>
+
+  <p class="letter-body">
+    Happy birthday, my love. Today the world is celebrating the birth of
+    someone truly special, and I am celebrating too because without you,
+    my life would probably be much calmer, but definitely far emptier.
+    Thank you for always being here, for always staying by my side, and for
+    being so patient with me when I make mistakes, act silly, or become annoying.
+  </p>
+
+  <p class="letter-body">
+    You are funny, sweet, and sometimes a little frustrating too — the complete package.
+    Thank you for staying this far with me, because honestly,
+    dealing with me is clearly not an easy thing.
+  </p>
+
+  <p class="letter-body">
+    I hope this new year of your life brings every good thing to you,
+    starting with happiness, good health, lots of money, and everything
+    you have been dreaming of slowly coming true.
+    And when difficult days come, remember that you are not alone,
+    because I am here — bothering khe while loving khe at the same time.
+  </p>
+
+  <p class="letter-body">
+    I’m sorry if all this time I still have many flaws,
+    if I often make you upset, or if I have not yet become the best for you.
+  </p>
+
+  <p class="letter-sign">— always yours, the luckiest to have you</p>
+</div>
+    <!-- ══════════════════════════════════════════════════════
+         GALLERY
+         Cara menambahkan foto:
+         Ganti setiap <div class="g-placeholder"> dengan:
+           <img src="images/nama-foto.jpg" alt="Caption" loading="lazy" />
+         Lalu hapus elemen <div class="g-placeholder"> tersebut.
+    ═══════════════════════════════════════════════════════ -->
+    <section class="s-gallery" id="gallery">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">— memories —</p>
+          <h2 class="section-title">A Collection of Moments</h2>
+        </header>
+
+        <div class="gallery-grid reveal">
+
+          <!-- FOTO 1 — tall (2 baris tinggi) -->
+          <div class="g-item g-tall">
+            <img src="images/11.jpeg" alt="Kenangan Indah" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="g-placeholder" style="display:none"><span class="g-num">I</span></div>
+            <div class="g-overlay"><p>Kenangan Indah</p></div>
+          </div>
+
+          <!-- FOTO 2 -->
+          <div class="g-item">
+            <img src="images/22.jpeg" alt="Moments" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="g-placeholder" style="display:none"><span class="g-num">II</span></div>
+            <div class="g-overlay"><p>Moments</p></div>
+          </div>
+
+          <!-- FOTO 3 -->
+          <div class="g-item">
+            <img src="images/33.jpeg" alt="Together" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="g-placeholder" style="display:none"><span class="g-num">III</span></div>
+            <div class="g-overlay"><p>Together</p></div>
+          </div>
+
+          <!-- FOTO 4 — wide (2 kolom lebar) -->
+          <div class="g-item g-wide">
+            <img src="images/44.jpeg" alt="Beautiful" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="g-placeholder" style="display:none"><span class="g-num">IV</span></div>
+            <div class="g-overlay"><p>Beautiful</p></div>
+          </div>
+
+          <!-- FOTO 5 -->
+          <div class="g-item">
+            <img src="images/55.jpeg" alt="Always" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="g-placeholder" style="display:none"><span class="g-num">V</span></div>
+            <div class="g-overlay"><p>Always</p></div>
+          </div>
+
+        </div>
+
+        <!-- <p class="dev-note">
+          Letakkan foto kamu di folder <strong>images/</strong> dengan nama
+          <em>photo1.jpg</em>, <em>photo2.jpg</em>, … <em>photo5.jpg</em>
+          — foto akan muncul otomatis.
+        </p>
+      </div>
+    </section> -->
+
+    <!-- VIDEO -->
+<section class="s-video" id="video">
+  <div class="container">
+    <header class="section-header reveal">
+      <p class="eyebrow">— a moment in time —</p>
+      <h2 class="section-title">For Your Eyes Only</h2>
+    </header>
+    <div class="video-frame reveal">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <button class="vp-play-btn" aria-label="Play" onclick="playVideo()">&#9654;</button>
+        <!-- <p>Place your video here</p> -->
+        <!-- <small>videos/hbd.mp4</small> -->
+      </div>
+      <video id="myVideo" src="videos/sintya.MOV" controls style="display:none; width:100%;"></video>
+    </div>
+  </div>
+</section>
+
+    <!-- MUSIC PLAYER -->
+    <section class="s-music" id="music">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">— soundtrack —</p>
+          <h2 class="section-title">Our Song</h2>
+        </header>
+        <div class="player-glass reveal">
+          <div class="player-vinyl-col">
+            <div class="vinyl" id="vinyl">
+              <div class="vinyl-ring r1"></div>
+              <div class="vinyl-ring r2"></div>
+              <div class="vinyl-center"></div>
+            </div>
+          </div>
+          <div class="player-info-col">
+            <p class="player-track">Lagu Untukmu</p>
+            <p class="player-artist">Untuk Sintya</p>
+            <audio id="audio-player" loop>
+              <source src="music/The 1975 - About You (Official).mp3" type="audio/mpeg" />
+            </audio>
+            <div class="progress-row">
+              <div class="prog-bar" id="prog-bar" role="slider" aria-label="Seek" tabindex="0">
+                <div class="prog-fill" id="prog-fill"></div>
+              </div>
+              <div class="prog-labels">
+                <span id="cur-time">0:00</span>
+                <span id="tot-time">0:00</span>
+              </div>
+            </div>
+            <div class="player-controls-row">
+              <button id="play-btn" class="play-circle" aria-label="Play / Pause">
+                <span id="play-icon">&#9654;</span>
+              </button>
+              <div class="vol-row">
+                <span class="vol-icon">&#9835;</span>
+                <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.6" class="vol-range" aria-label="Volume" />
+              </div>
+            </div>
+          </div>
+        <!-- </div>
+        <p class="dev-note">Tambahkan lagu kamu ke <strong>music/song.mp3</strong></p>
+      </div> -->
+    </section>
+
+    <!-- WISHES -->
+    <section class="s-wishes" id="wishes">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">— with intention —</p>
+          <h2 class="section-title">Wishes for You</h2>
+        </header>
+        <div class="wishes-row reveal">
+          <div class="wish-item">
+            <span class="wish-num">01</span>
+            <h3 class="wish-title">Health</h3>
+            <p class="wish-text">May your body and mind remain strong and radiant through every season.</p>
+          </div>
+          <div class="wish-item">
+            <span class="wish-num">02</span>
+            <h3 class="wish-title">Joy</h3>
+            <p class="wish-text">May your days be filled with quiet contentment and bursts of pure delight.</p>
+          </div>
+          <div class="wish-item">
+            <span class="wish-num">03</span>
+            <h3 class="wish-title">Purpose</h3>
+            <p class="wish-text">May every dream you carry find its path and bloom at the perfect moment.</p>
+          </div>
+          <div class="wish-item">
+            <span class="wish-num">04</span>
+            <h3 class="wish-title">Love</h3>
+            <p class="wish-text">May you always feel the warmth of those who truly see and cherish you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="s-footer">
+      <div class="footer-rule"></div>
+      <p class="footer-main">Made with love, for you.</p>
+      <p class="footer-name" id="footer-name-display">Happy Birthday, Sintya</p>
+      <p class="footer-copy">&copy; <span id="footer-year"></span></p>
+    </footer>
+
+  </div><!-- /page-main -->
+
+  <script src="script.js"></script>
+  <script>
+  function playVideo() {
+    document.getElementById('videoPlaceholder').style.display = 'none';
+    const video = document.getElementById('myVideo');
+    video.style.display = 'block';
+    video.play();
+  }
+</script>
+</body>
+</html>
